@@ -1,0 +1,5 @@
+# Static site: files are served as-is from the project root.
+# build.py is run locally to regenerate images/ and photos.json — it is not run on deploy.
+[build]
+  publish = "."
+  command = ""
