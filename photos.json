@@ -1,0 +1,207 @@
+{
+  "siteName": "Sehy",
+  "generated": "2026-12-07T18:48:16",
+  "home": {
+    "src": "images/web/home/i7.jpg",
+    "date": "2026-08-05",
+    "w": 2000,
+    "h": 1335
+  },
+  "trips": [
+    {
+      "slug": "bobovac-2026",
+      "name": "Bobovac 2026",
+      "newest": "2026-09-26",
+      "filterable": false,
+      "photos": [
+        {
+          "thumb": "images/thumbs/bobovac-2026/b1.jpg",
+          "full": "images/web/bobovac-2026/b1.jpg",
+          "date": "2026-09-26",
+          "w": 1333,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1350
+        },
+        {
+          "thumb": "images/thumbs/bobovac-2026/b2.jpg",
+          "full": "images/web/bobovac-2026/b2.jpg",
+          "date": "2026-09-26",
+          "w": 2000,
+          "h": 1333,
+          "thumb_w": 900,
+          "thumb_h": 600
+        },
+        {
+          "thumb": "images/thumbs/bobovac-2026/b3.jpg",
+          "full": "images/web/bobovac-2026/b3.jpg",
+          "date": "2026-09-26",
+          "w": 1333,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1350
+        },
+        {
+          "thumb": "images/thumbs/bobovac-2026/b4.jpg",
+          "full": "images/web/bobovac-2026/b4.jpg",
+          "date": "2026-09-26",
+          "w": 2000,
+          "h": 1333,
+          "thumb_w": 900,
+          "thumb_h": 600
+        }
+      ]
+    },
+    {
+      "slug": "istanbul-2026",
+      "name": "Istanbul 2026",
+      "newest": "2026-08-07",
+      "filterable": true,
+      "photos": [
+        {
+          "thumb": "images/thumbs/istanbul-2026/i1.jpg",
+          "full": "images/web/istanbul-2026/i1.jpg",
+          "date": "2026-08-03",
+          "w": 2000,
+          "h": 1333,
+          "thumb_w": 900,
+          "thumb_h": 600
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i2.jpg",
+          "full": "images/web/istanbul-2026/i2.jpg",
+          "date": "2026-08-03",
+          "w": 2000,
+          "h": 1333,
+          "thumb_w": 900,
+          "thumb_h": 600
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i3.jpg",
+          "full": "images/web/istanbul-2026/i3.jpg",
+          "date": "2026-08-03",
+          "w": 1333,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1350
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i4.jpg",
+          "full": "images/web/istanbul-2026/i4.jpg",
+          "date": "2026-08-03",
+          "w": 1333,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1350
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i5.jpg",
+          "full": "images/web/istanbul-2026/i5.jpg",
+          "date": "2026-08-04",
+          "w": 2000,
+          "h": 1333,
+          "thumb_w": 900,
+          "thumb_h": 600
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i6.jpg",
+          "full": "images/web/istanbul-2026/i6.jpg",
+          "date": "2026-08-04",
+          "w": 1333,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1350
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i7.jpg",
+          "full": "images/web/istanbul-2026/i7.jpg",
+          "date": "2026-08-05",
+          "w": 2000,
+          "h": 1335,
+          "thumb_w": 900,
+          "thumb_h": 601
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i8.jpg",
+          "full": "images/web/istanbul-2026/i8.jpg",
+          "date": "2026-08-06",
+          "w": 1333,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1350
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i9.jpg",
+          "full": "images/web/istanbul-2026/i9.jpg",
+          "date": "2026-08-07",
+          "w": 1333,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1350
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i10.jpg",
+          "full": "images/web/istanbul-2026/i10.jpg",
+          "date": "2026-08-07",
+          "w": 2000,
+          "h": 1333,
+          "thumb_w": 900,
+          "thumb_h": 600
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i11.jpg",
+          "full": "images/web/istanbul-2026/i11.jpg",
+          "date": "2026-08-07",
+          "w": 1333,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1350
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i12.jpg",
+          "full": "images/web/istanbul-2026/i12.jpg",
+          "date": "2026-08-04",
+          "w": 2000,
+          "h": 1335,
+          "thumb_w": 900,
+          "thumb_h": 601
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/i13.jpg",
+          "full": "images/web/istanbul-2026/i13.jpg",
+          "date": "2026-08-03",
+          "w": 1335,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1348
+        }
+      ]
+    },
+    {
+      "slug": "other",
+      "name": "Other",
+      "newest": "2026-09-26",
+      "filterable": false,
+      "photos": [
+        {
+          "thumb": "images/thumbs/other/samostan1.jpg",
+          "full": "images/web/other/samostan1.jpg",
+          "date": "2026-09-26",
+          "w": 1333,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1350
+        },
+        {
+          "thumb": "images/thumbs/other/samostan2.jpg",
+          "full": "images/web/other/samostan2.jpg",
+          "date": "2026-09-26",
+          "w": 1333,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1350
+        }
+      ]
+    }
+  ]
+}

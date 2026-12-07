@@ -1,0 +1,61 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sehy</title>
+<meta name="description" content="Travel photos, kept as a captain's log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Pirata+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-title="">
+
+<header class="site-header">
+  <a class="brand" href="index.html" data-site-name>Sehy</a>
+  <nav class="site-nav" aria-label="Site">
+    <!-- A YouTube link can go here later:
+    <a href="https://www.youtube.com/@yourchannel" rel="noopener">YouTube</a>
+    -->
+    <a href="contact.html">Message in a bottle</a>
+  </nav>
+</header>
+
+<div class="home-strip" id="home-strip" hidden>
+  <img id="home-img" alt="">
+</div>
+
+<main>
+  <h1 class="section-title">The Captain&rsquo;s Log</h1>
+
+  <svg class="divider" viewBox="0 0 320 24" fill="none" aria-hidden="true" focusable="false">
+    <line x1="0" y1="12" x2="128" y2="12" stroke="currentColor" stroke-width="1" opacity=".5"/>
+    <line x1="192" y1="12" x2="320" y2="12" stroke="currentColor" stroke-width="1" opacity=".5"/>
+    <path d="M160 1 L163 9.5 L171 12 L163 14.5 L160 23 L157 14.5 L149 12 L157 9.5 Z" fill="currentColor" opacity=".85"/>
+  </svg>
+
+  <nav class="filters" id="filters" aria-label="Filter by voyage"></nav>
+
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden></p>
+</main>
+
+<footer class="site-footer">
+  <a href="contact.html">Send a message in a bottle</a>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+  <button class="v-btn v-close" type="button" aria-label="Close">&times;</button>
+  <button class="v-btn v-prev" type="button" aria-label="Previous photo">&#8249;</button>
+  <button class="v-btn v-next" type="button" aria-label="Next photo">&#8250;</button>
+  <figure class="v-figure">
+    <img class="v-img" alt="">
+    <figcaption class="v-date"></figcaption>
+  </figure>
+</div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
