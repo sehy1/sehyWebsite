@@ -157,6 +157,7 @@ main {
   border: 1px solid var(--rule);
   border-radius: 2px;
   padding: 0.42rem 2.5rem 0.42rem 0.95rem;
+  min-width: 180px;
   cursor: pointer;
   appearance: none; 
   -webkit-appearance: none;
