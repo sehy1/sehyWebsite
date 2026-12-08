@@ -1,6 +1,6 @@
 {
   "siteName": "Sehy",
-  "generated": "2026-12-07T18:48:16",
+  "generated": "2026-12-08T13:12:11",
   "home": {
     "src": "images/web/home/i7.jpg",
     "date": "2026-08-05",
@@ -8,6 +8,32 @@
     "h": 1335
   },
   "trips": [
+    {
+      "slug": "stockholm-2026",
+      "name": "Stockholm 2026",
+      "newest": "2026-10-20",
+      "filterable": false,
+      "photos": [
+        {
+          "thumb": "images/thumbs/stockholm-2026/1.jpg",
+          "full": "images/web/stockholm-2026/1.jpg",
+          "date": "2026-10-20",
+          "w": 2000,
+          "h": 1318,
+          "thumb_w": 900,
+          "thumb_h": 593
+        },
+        {
+          "thumb": "images/thumbs/stockholm-2026/2.jpg",
+          "full": "images/web/stockholm-2026/2.jpg",
+          "date": "2026-10-20",
+          "w": 2000,
+          "h": 1334,
+          "thumb_w": 900,
+          "thumb_h": 600
+        }
+      ]
+    },
     {
       "slug": "bobovac-2026",
       "name": "Bobovac 2026",
