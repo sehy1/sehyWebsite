@@ -1,6 +1,6 @@
 {
   "siteName": "Sehy",
-  "generated": "2026-12-08T13:12:11",
+  "generated": "2026-12-08T13:15:53",
   "home": {
     "src": "images/web/home/i7.jpg",
     "date": "2026-08-05",
@@ -200,32 +200,6 @@
           "h": 2000,
           "thumb_w": 900,
           "thumb_h": 1348
-        }
-      ]
-    },
-    {
-      "slug": "other",
-      "name": "Other",
-      "newest": "2026-09-26",
-      "filterable": false,
-      "photos": [
-        {
-          "thumb": "images/thumbs/other/samostan1.jpg",
-          "full": "images/web/other/samostan1.jpg",
-          "date": "2026-09-26",
-          "w": 1333,
-          "h": 2000,
-          "thumb_w": 900,
-          "thumb_h": 1350
-        },
-        {
-          "thumb": "images/thumbs/other/samostan2.jpg",
-          "full": "images/web/other/samostan2.jpg",
-          "date": "2026-09-26",
-          "w": 1333,
-          "h": 2000,
-          "thumb_w": 900,
-          "thumb_h": 1350
         }
       ]
     }
