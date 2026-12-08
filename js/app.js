@@ -78,72 +78,40 @@
     el.strip.hidden = false;
   }
 
-  function buildFilters() {
-    const items = [{ slug: 'all', name: 'All' }];
-    for (const trip of state.data.trips) {
-      if (trip.filterable) items.push({ slug: trip.slug, name: trip.name });
-    }
-
+    function buildFilters() {
     el.filters.innerHTML = '';
-    for (const item of items) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'filter';
-      btn.dataset.slug = item.slug;
-      btn.textContent = item.name;
-      btn.setAttribute('aria-pressed', String(item.slug === state.filter));
-      el.filters.appendChild(btn);
+
+    // 1. Create the "All" button
+    const allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'filter';
+    allBtn.dataset.slug = 'all';
+    allBtn.textContent = 'All';
+    allBtn.setAttribute('aria-pressed', String(state.filter === 'all'));
+    el.filters.appendChild(allBtn);
+
+    // 2. Create the Dropdown
+    const select = document.createElement('select');
+    select.className = 'filter-dropdown';
+    select.id = 'trip-select';
+
+    // Default option
+    const defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.textContent = 'Select a voyage...';
+    defaultOpt.disabled = true;
+    defaultOpt.selected = true;
+    select.appendChild(defaultOpt);
+
+    // Populate with ALL trips (ignoring the 10-photo limit now)
+    for (const trip of state.data.trips) {
+      const opt = document.createElement('option');
+      opt.value = trip.slug;
+      opt.textContent = trip.name;
+      select.appendChild(opt);
     }
-  }
 
-  function render() {
-    state.list = [];
-    el.grid.innerHTML = '';
-
-    const trips = state.filter === 'all'
-      ? state.data.trips
-      : state.data.trips.filter((t) => t.slug === state.filter);
-
-    if (!trips.length || !trips.some((t) => t.photos.length)) {
-      showEmpty('No photos in this log yet.');
-      return;
-    }
-    el.empty.hidden = true;
-
-    for (const trip of trips) {
-      if (state.filter === 'all' && state.data.trips.length > 1) {
-        el.grid.appendChild(heading(trip.name));
-      }
-
-      for (const photo of trip.photos) {
-        const index = state.list.length;
-
-        const cell = document.createElement('button');
-        cell.type = 'button';
-        cell.className = 'cell';
-        
-        // This saves the exact aspect ratio so the math works perfectly
-        cell.dataset.ratio = (photo.thumb_w && photo.thumb_h) ? (photo.thumb_w / photo.thumb_h) : 1;
-        cell.dataset.index = String(index);
-        cell.setAttribute('aria-label', `Open photo from ${trip.name}, ${formatDate(photo.date)}`);
-
-        const img = document.createElement('img');
-        img.alt = `${trip.name}, ${formatDate(photo.date)}`;
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.addEventListener('load', () => img.classList.add('is-loaded'));
-        img.src = photo.thumb;
-        if (img.complete) img.classList.add('is-loaded');
-
-        cell.appendChild(img);
-        el.grid.appendChild(cell);
-
-        state.list.push({ ...photo, trip: trip.name });
-      }
-    }
-    
-    // Run the math exactly once after all photos are in the DOM
-    applyJustifiedLayout();
+    el.filters.appendChild(select);
   }
 
   function heading(text) {
@@ -156,14 +124,38 @@
   /* ---------------------------------------------------------------- */
 
   function wireEvents() {
-    el.filters.addEventListener('click', (e) => {
+        el.filters.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter');
       if (!btn) return;
+      
       state.filter = btn.dataset.slug;
+      
+      // Reset dropdown to "Select a voyage..."
+      const select = document.getElementById('trip-select');
+      if (select) select.selectedIndex = 0;
+
       for (const child of el.filters.children) {
-        child.setAttribute('aria-pressed', String(child === btn));
+        if (child.classList.contains('filter')) {
+          child.setAttribute('aria-pressed', String(child === btn));
+        }
       }
       render();
+    });
+
+    // Listen for dropdown changes
+    el.filters.addEventListener('change', (e) => {
+      if (e.target.id === 'trip-select') {
+        const slug = e.target.value;
+        if (!slug) return; // Ignore the disabled default option
+
+        state.filter = slug;
+
+        // Deactivate the "All" button visually
+        const allBtn = el.filters.querySelector('.filter[data-slug="all"]');
+        if (allBtn) allBtn.setAttribute('aria-pressed', 'false');
+
+        render();
+      }
     });
 
     el.grid.addEventListener('click', (e) => {
