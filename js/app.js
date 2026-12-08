@@ -20,12 +20,10 @@
   const state = {
     data: null,
     filter: 'all',
-    list: [],       // flat list of photos currently shown
+    list: [],       
     index: 0,
     lastFocus: null,
   };
-
-  /* ---------------------------------------------------------------- */
 
   start();
 
@@ -41,7 +39,7 @@
 
     if (data) applySiteName(data);
 
-    if (!el.grid) return;                       // not the gallery page
+    if (!el.grid) return;                       
     if (!data) {
       showEmpty('The log is empty — run build.py, then reload this page.');
       return;
@@ -69,8 +67,6 @@
     el.empty.hidden = false;
   }
 
-  /* ---------------------------------------------------------------- */
-
   function buildHome() {
     const home = state.data.home;
     if (!home || !el.strip || !el.stripImg) return;
@@ -78,7 +74,7 @@
     el.strip.hidden = false;
   }
 
-    function buildFilters() {
+  function buildFilters() {
     el.filters.innerHTML = '';
 
     // 1. Create the "All" button
@@ -103,7 +99,7 @@
     defaultOpt.selected = true;
     select.appendChild(defaultOpt);
 
-    // Populate with ALL trips (ignoring the 10-photo limit now)
+    // Populate with ALL trips
     for (const trip of state.data.trips) {
       const opt = document.createElement('option');
       opt.value = trip.slug;
@@ -121,16 +117,13 @@
     return h;
   }
 
-  /* ---------------------------------------------------------------- */
-
   function wireEvents() {
-        el.filters.addEventListener('click', (e) => {
+    el.filters.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter');
       if (!btn) return;
       
       state.filter = btn.dataset.slug;
       
-      // Reset dropdown to "Select a voyage..."
       const select = document.getElementById('trip-select');
       if (select) select.selectedIndex = 0;
 
@@ -142,15 +135,13 @@
       render();
     });
 
-    // Listen for dropdown changes
     el.filters.addEventListener('change', (e) => {
       if (e.target.id === 'trip-select') {
         const slug = e.target.value;
-        if (!slug) return; // Ignore the disabled default option
+        if (!slug) return; 
 
         state.filter = slug;
 
-        // Deactivate the "All" button visually
         const allBtn = el.filters.querySelector('.filter[data-slug="all"]');
         if (allBtn) allBtn.setAttribute('aria-pressed', 'false');
 
@@ -199,8 +190,6 @@
     }, { passive: true });
   }
 
-  /* ---------------------------------------------------------------- */
-
   function openViewer(index) {
     if (index < 0 || index >= state.list.length) return;
     state.index = index;
@@ -242,7 +231,6 @@
     el.vPrev.disabled = state.index === 0;
     el.vNext.disabled = state.index === state.list.length - 1;
 
-    // Warm the neighbours so the next swipe is instant.
     for (const offset of [-1, 1]) {
       const neighbour = state.list[state.index + offset];
       if (neighbour) {
@@ -251,8 +239,6 @@
       }
     }
   }
-
-  /* ---------------------------------------------------------------- */
 
   function formatDate(iso) {
     if (!iso) return '';
@@ -267,15 +253,65 @@
     });
   }
 
+  function render() {
+    state.list = [];
+    el.grid.innerHTML = '';
+
+    const trips = state.filter === 'all'
+      ? state.data.trips
+      : state.data.trips.filter((t) => t.slug === state.filter);
+
+    if (!trips.length || !trips.some((t) => t.photos.length)) {
+      showEmpty('No photos in this log yet.');
+      return;
+    }
+    el.empty.hidden = true;
+
+    for (const trip of trips) {
+      if (state.filter === 'all' && state.data.trips.length > 1) {
+        el.grid.appendChild(heading(trip.name));
+      }
+
+      for (const photo of trip.photos) {
+        const index = state.list.length;
+
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'cell';
+        cell.dataset.ratio = (photo.thumb_w && photo.thumb_h) ? (photo.thumb_w / photo.thumb_h) : 1;
+        cell.dataset.index = String(index);
+        cell.setAttribute('aria-label', `Open photo from ${trip.name}, ${formatDate(photo.date)}`);
+
+        const img = document.createElement('img');
+        img.alt = `${trip.name}, ${formatDate(photo.date)}`;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.addEventListener('load', () => img.classList.add('is-loaded'));
+        img.src = photo.thumb;
+        if (img.complete) img.classList.add('is-loaded');
+
+        cell.appendChild(img);
+        el.grid.appendChild(cell);
+
+        state.list.push({ ...photo, trip: trip.name });
+      }
+    }
+    
+    // THE FIX: Tell the browser to wait 1 frame for the layout to settle
+    // before running the math. This prevents the 0px width bug.
+    requestAnimationFrame(applyJustifiedLayout);
+  }
+
   function applyJustifiedLayout() {
     if (!el.grid) return;
     const containerWidth = el.grid.clientWidth;
+    
+    // If the width is still 0, abort (prevents 0x0 images)
+    if (containerWidth === 0) return;
+
     const isMobile = window.innerWidth <= 640;
     
-    // Target height for ideal rows
     const targetHeight = isMobile ? 160 : 260; 
-    
-    // THE FIX: Absolute maximum height. A row will NEVER be taller than this.
     const maxHeight = isMobile ? 170 : 270; 
     const gap = 6;
 
@@ -287,12 +323,8 @@
       
       const totalGap = (currentRow.length - 1) * gap;
       const rowWidthWithoutGaps = containerWidth - totalGap;
-      
-      // Calculate how tall the row *wants* to be to fill the space perfectly
       let actualHeight = rowWidthWithoutGaps / currentAspectSum;
 
-      // If it wants to be taller than maxHeight (because there aren't enough photos), 
-      // force it to stop growing at maxHeight. This stops the giant images.
       if (actualHeight > maxHeight) {
          actualHeight = maxHeight;
       }
@@ -323,16 +355,14 @@
       const totalGaps = (currentRow.length - 1) * gap;
       const currentHeight = (containerWidth - totalGaps) / currentAspectSum;
       
-      // If adding this photo makes the row small enough, it's full. Flush it.
       if (currentHeight <= targetHeight) {
         flushRow();
       }
     });
     
-    flushRow(); // flush the final row
+    flushRow(); 
   }
 
-  // Listen for window resizes to recalculate the rows
   let resizeTimer;
   window.addEventListener('resize', () => {
     clearTimeout(resizeTimer);

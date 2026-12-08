@@ -120,6 +120,34 @@ main {
 
 /* ---------- filters ---------- */
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.filter {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  letter-spacing: 0.07em;
+  color: var(--parchment-dim);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.42rem 0.95rem;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.filter:hover { color: var(--parchment); border-color: rgba(232, 215, 174, 0.4); }
+.filter[aria-pressed="true"] {
+  color: #0a0806;
+  background: var(--parchment);
+  border-color: var(--parchment);
+}
+
 .filter-dropdown {
   font-family: var(--font-body);
   font-size: 0.95rem;
@@ -142,14 +170,9 @@ main {
 .filter-dropdown:hover { border-color: rgba(232, 215, 174, 0.4); }
 .filter-dropdown:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 
-/* Styles the actual dropdown list (works in most modern browsers) */
 .filter-dropdown option {
   background: var(--black);
   color: var(--parchment);
-}
-
-@media (max-width: 640px) {
-  .filter-dropdown { flex: 0 0 auto; }
 }
 
 /* ---------- grid ---------- */
@@ -158,11 +181,10 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  justify-content: center; /* Centers leftover photos */
+  justify-content: center;
   align-content: flex-start;
 }
 
-/* JS will set the width and height inline */
 .cell {
   display: block;
   flex: none;

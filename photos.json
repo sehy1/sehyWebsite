@@ -1,6 +1,6 @@
 {
   "siteName": "Sehy",
-  "generated": "2026-12-08T17:34:07",
+  "generated": "2026-12-08T18:06:26",
   "home": {
     "src": "images/web/home/i7.jpg",
     "date": "2026-08-05",
@@ -227,6 +227,15 @@
           "h": 1333,
           "thumb_w": 900,
           "thumb_h": 600
+        },
+        {
+          "thumb": "images/thumbs/istanbul-2026/16.jpg",
+          "full": "images/web/istanbul-2026/16.jpg",
+          "date": "2026-08-03",
+          "w": 1334,
+          "h": 2000,
+          "thumb_w": 900,
+          "thumb_h": 1349
         }
       ]
     }
